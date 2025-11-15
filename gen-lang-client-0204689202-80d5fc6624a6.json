@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "gen-lang-client-0204689202",
+  "private_key_id": "80d5fc6624a6952746525406829e6d7dc322de55",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCkDSu2TSi8qiFD\nYQlmSzF/cPgr5i+3HlI3sT2rSKNIuy3BplOURDZoJIPf30qG2EqZiQVpzhN7JvM+\nOEbjx2VY9kEjiaJVRGmEkPxmYzP3dPNgGgAtoKEWMURNNOwH6m551E4B2+d9UPZv\n2l1RQsuahzPNNC+/gQFgwO5u1mFrZpN6bT5JNxvPGRHAAmn6IoEhUjwEyaNM6ghw\nAw1tlLcmk4qRCvTmFj86S39xsEM7ddImGsfVp30CYrFvbZ8ZqsNVEnv2HTCSWXOK\nIQoUMMcM0LITY1jTy0zIihmc1rTBuTVQAKlYRbuVmb59FkSZ/AQ/AZTnb/9xlYgT\nf1CEFDvrAgMBAAECggEAC913/+Nswth7N2hZSbC+j70X9fTcFp52y9hh4XWLecMv\n+AWTnfGhDb82WobH2SDjpF8oqRJijlGu3h0r42WUiu6kn3Fg8FHWX+QsnSsnowou\nYBEBWkt32ycNDZh6SchG3UDhs3i4MXQdntFoVmxCVZbZxEm1+l/WPa02kYWn3iCb\nXuKkNO3DHVLpV8wMK87tiT9/xf/A8RayCS1utxqsDrYqFxvoGEnk/lbLo4Az+gB0\nWAQHDuIwsg8zSDUD7Ao5nJLzhKp6wZ1w4qAcbYkZScKy/0Lq5e/GsoESi7LWs54s\ne+scrSMBxYxL/uub9wABwoH6VdKWJj8JWipm/NJigQKBgQDgEhU4u6fQ8kMgbxS5\n0BWDJOATyXJ2JiphKwhP6FaVd+0dnNcnjzIMrWb9kQINUuOIXI+KE8gtl2AripTb\n3G/AKe0EA05BqTGAWlAOJhm9imunAvoqczZIqSlE3g/5mO3Tv6zmT3i3FGsnDG7w\nbBH2TSIwJ3IKl3rUjLoG9Vj+kQKBgQC7baLRgxVycji9+EePVbz8ri+QR3bGRhfX\nqvnhyQCbc1Y72HEy3V97xe/ZrevO9RP/cj8IBhJRIf7+eQeij6OzFbqG4B8c67zg\n0gD+pkjJ10vxQA0IvcOlKRy5RG0p2hxjZSRrGF9U1tXvMSk5rqwDAd+QZknJKw2L\nfspo7KHIuwKBgCgPc5XaDw3PUmsJERaLel0hCaLgAEPZXPhUXj8TFe/RKiaCNQFQ\nm60ij2hENa62JBHsIomYMdDc4IfIVgbc6Wnc1RBDmwkoO75r5yYwb6ewiMCqSpmu\nUYU6ITO70/VW/yY9facLjFSHJQUtNuRrHecAMV2Un9H+9SntIxE9ajTRAoGATK9Y\n1JvrZH3zVVaGANE1l7S05TU4FXuMOcNMpeKViwSvnaC6//KvJHch4VBVkMGZQwS9\nYU0KpYNhT0C5rPtUIOuc+54rXKvfBaUmnwnt8hdSjQyFyLPLnoGprOugNmV1A/3X\n3rGEH7Qep9TXZzBeVISpse0H93TT/+UKb8+Rig0CgYAaWrGPzR+JfN0qL305Luuz\nb+Z4lPz2RHS9aQmhthbzGyZL9rMT5WvEduar78LYRnE5G8zmWGM/aCEFufwaPfJE\nUOPAg5KgKmCrkRN2wy7fBn8l5JiNarMzm6XRztin5vrHXr4y/H9PMuK/H/VKvvca\nOlNvNTtYBYAStu+iHPrF2Q==\n-----END PRIVATE KEY-----\n",
+  "client_email": "dermaonco-ai@gen-lang-client-0204689202.iam.gserviceaccount.com",
+  "client_id": "107388821710773839117",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dermaonco-ai%40gen-lang-client-0204689202.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,16 @@
+flask
+flask-babel
+werkzeug
+firebase-admin
+ultralytics
+opencv-python
+pdfplumber
+pillow
+python-dotenv
+google-generativeai
+google-cloud-texttospeech
+google-cloud-speech
+torch
+torchvision
+
+

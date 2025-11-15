@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "earth-engine-project-457209",
+  "private_key_id": "be72b6439d3a5bfce9c2b8ccf73738cbe936f2f7",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCf6HWiyxi9kuQb\nesUN3fCB7RsK1GIdAoVDIm/I7JWCC14zn1ntKtSsWUueTv6YGQ4tpAGr/QnaHrME\nlVIkOb1hSjzy7nvhrQ4n+ntx6OKDQC9bTGcTjsVmSSRKUHXY9OKRiSk17VDkCPJI\nJLU/NkFRY4nWjZN5UCb+wKXLDEZ8iupA04fq/wfcGf7wrlnEH4ahVzDijgLzKTGh\n81Dw15EFtkb7UF/PyogxDYODAcMklJ8agVy1vz7Io+hZyVue2jIeZFSHp5KBlinR\nxHmpDEeO2u8NzXxeNSQbIVhMGXDclPpp7g2f59O38YqIVbQ1/N7CTY0UAWpY3zNA\nX8WmTt4LAgMBAAECggEAQf+mtccPcgbzgOf99sg4YNekxqZ7zC9jIx9OdeY3mtHo\nUnQdoIaB+pRsYm2GJO6KbIn5aqvoag8roeOjYHI4WLRUTYvis3VCl3uJga01+CgA\no7T4Ahl2Hc5oXQeybBY+gQTUbn6BWWzb2qzT5cAV22qy1EvgpzxOq+yFQTXSzcm7\n9QKiopWfniwnwFTv7ddVaXtwnvAh4RbOD2memTyPFYRmfYuMSBtAurBZWbrFz2IN\nYTwUnLUON20INLu3Vsvkz6xdqVdG8kQcI51kyMTuysd0a7PrV7I4Ek34KngbP3Q7\nlqd+Qb6cL/QcFZR1wPA/gxwXOp8bdYIGufbsCq8XyQKBgQDiBuFn75zKd0g53Cfr\njFYJtXguvW3QKZPN0IVM1xlBl5a6hDKT0IbH6obqLFCdbQ+AXtQFznzR5et7bsol\n7OFaVl8I5F3vVmR2zR/e7GsKX7GRvm8iL3R/1z5F7RER53PvcsChFbgvlNX80n6y\noS9BT88M1PApo2Ngv8/VN9LMjQKBgQC1HP0necIXpvBvVqLgtbAv/0sUjxmVpkQI\niGWQdSOCUatAUOYvra/Ofc5Y9jFYgDirbUBjSOChopaCRYrrz94ZuSaMw7aDFGAK\nyu8fYxJhJFAqj5l+ieXd8fatZuBDjZXEBa0NDVppN2y4Fb75IDjLRSBC/JPUvmdn\n0hTnNSYK9wKBgFQTbyE0VkRR3oH3TLont5Fg+VWZjRGThbFXUV5l3LUzaBP1PMMT\nHC+dI5ZT6aDFgrCjlYaban7BYbjGW1eEJ8dsvWkXWYG/xxsR7jsEAkUXl3u5NKmo\nsVMkg7uLFYBtcgitzM2ewKaiXH7w5cQYhPVsdH43byZt6neAohST8Uu5AoGALnuG\nLX9+ZPufcbPWkb2PvoHTDy+67UGC7H21M2Ic/vFe9l7M9Seqm2CGeSaWe5RM9xJP\nGCw4GsPTxRN8GBF9ezSdxDrmuLWeAKccv/15Vh0vxfyc9HEH4fKb0N06aZwI+ApM\n47Ctp5tl98j8/otaiDDxmr+gYVWMzISKgNyPKvkCgYAEzSRiD0Yaj+WGzHpkbWuL\n3gRj17DAYv5//KOQJPk9wEaq17ki0FsVkM6P/RbhDZzmlbaxNUObwpg0Pi6XVxAf\nlbwWLHUsIJ/1R30CRCfzdr1AclLNf4pRoe6f+lcK6SYJNgl2FvH1ynnqlMEjVstZ\nB1uRgqNbS0Hvt0ut2n2MAA==\n-----END PRIVATE KEY-----\n",
+  "client_email": "earthengine-sa@earth-engine-project-457209.iam.gserviceaccount.com",
+  "client_id": "117165878943120361770",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/earthengine-sa%40earth-engine-project-457209.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
