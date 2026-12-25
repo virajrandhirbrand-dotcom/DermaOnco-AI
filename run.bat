@@ -4,8 +4,7 @@ echo DermaOnco-AI Application Launcher
 echo ========================================
 echo.
 
-REM Set Google Cloud credentials
-set GOOGLE_APPLICATION_CREDENTIALS=%~dp0gen-lang-client-0204689202-80d5fc6624a6.json
+cd /d "%~dp0"
 
 REM Check if .env file exists
 if not exist ".env" (
@@ -20,13 +19,6 @@ if not exist ".env" (
     exit /b 1
 )
 
-REM Check if serviceaccountkey.json exists
-if not exist "serviceaccountkey.json" (
-    echo [WARNING] serviceaccountkey.json not found!
-    echo Firebase authentication may not work.
-    echo.
-)
-
 REM Check if best.pt exists
 if not exist "best.pt" (
     echo [WARNING] best.pt YOLO model not found!
@@ -36,13 +28,15 @@ if not exist "best.pt" (
 )
 
 echo [INFO] Starting DermaOnco-AI...
-echo [INFO] Application will be available at: http://localhost:5000
+echo [INFO] Open the "Running on" address shown below in your browser
 echo.
 echo Press CTRL+C to stop the server
 echo ========================================
 echo.
 
-python app.py
+set PYTHON=python
+if exist ".venv\Scripts\python.exe" set PYTHON=.venv\Scripts\python.exe
+"%PYTHON%" app.py
 
 pause
 

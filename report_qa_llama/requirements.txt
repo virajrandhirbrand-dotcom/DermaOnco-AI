@@ -1,6 +1,5 @@
 flask
 pdfplumber
-sentence-transformers
-faiss-cpu
-transformers
-torch
+python-dotenv
+google-genai
+werkzeug

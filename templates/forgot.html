@@ -1,0 +1,17 @@
+{% extends "_auth.html" %}
+{% block title %}Reset password | DermaOnco-AI{% endblock %}
+{% block card %}
+<h1>Reset your password</h1>
+{% if sent %}
+<p>If an account exists for <strong>{{ request.form.get('email', '') }}</strong>, a reset link is on its way. Check your spam folder if you don't see it.</p>
+<form action="/login"><button class="btn primary big">Back to log in</button></form>
+{% else %}
+<p>Enter your email and we'll send you a link to choose a new password.</p>
+<form method="POST" action="/forgot-password" data-busy="Sending link…">
+  {% if error %}<p class="note bad" role="alert">{{ error }}</p>{% endif %}
+  <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email" required autofocus></div>
+  <button class="btn primary big">Send reset link</button>
+</form>
+<p class="muted">Remembered it? <a href="/login">Log in</a></p>
+{% endif %}
+{% endblock %}

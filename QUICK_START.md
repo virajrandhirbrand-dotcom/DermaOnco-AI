@@ -11,24 +11,15 @@ pip install -r requirement.txt
 Create a file named `.env` in the project root with:
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key
+# Firebase Web API key (Required for login)
+# Firebase Console > Project settings > General > Web API Key
+FIREBASE_WEB_API_KEY=your_firebase_web_api_key
 YOLO_MODEL_PATH=best.pt
 ```
 
 ### 3. Add Required Files
 Place these files in the project root:
-- ✅ `serviceaccountkey.json` - Firebase credentials (download from Firebase Console)
 - ✅ `best.pt` - Your trained YOLO model for skin disease detection
-
-### 4. Set Google Cloud Credentials (One-time)
-**PowerShell:**
-```powershell
-$env:GOOGLE_APPLICATION_CREDENTIALS="$PWD\gen-lang-client-0204689202-80d5fc6624a6.json"
-```
-
-**Command Prompt:**
-```cmd
-set GOOGLE_APPLICATION_CREDENTIALS=%CD%\gen-lang-client-0204689202-80d5fc6624a6.json
-```
 
 ---
 
@@ -57,7 +48,7 @@ python app.py
 
 Open your browser and go to:
 ```
-http://localhost:5000
+http://127.0.0.1:5001
 ```
 
 ---
@@ -75,12 +66,11 @@ http://localhost:5000
 ## Checklist ✓
 
 Before running, make sure you have:
-- [ ] Python 3.8+ installed
+- [ ] Python 3.10+ installed
 - [ ] All dependencies installed (`pip install -r requirement.txt`)
 - [ ] `.env` file with `GEMINI_API_KEY`
-- [ ] `serviceaccountkey.json` for Firebase
-- [ ] `best.pt` YOLO model file
-- [ ] Google Cloud credentials set
+- [ ] `FIREBASE_WEB_API_KEY` in `.env` for login
+- [ ] `best.pt` YOLO model file (only for skin photo checks)
 
 ---
 
@@ -95,12 +85,11 @@ pip install -r requirement.txt
 - Place your `best.pt` file in the project root
 - Or update `YOLO_MODEL_PATH` in `.env`
 
-### "Port 5000 already in use"
-- Change port in `app.py`: `app.run(debug=True, port=5001)`
+### "Port already in use"
+- Change `PORT` in `.env`
 
-### Can't access localhost:5000
+### Can't access 127.0.0.1:5001
 - Check if Python is running (you should see Flask logs)
-- Try `http://127.0.0.1:5000` instead
 - Check firewall settings
 
 ---

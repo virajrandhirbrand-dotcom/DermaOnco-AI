@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.json
+!precautions.json
+
+# Uploads and results can contain medical data
+static/pdfs/
+static/uploads/
+static/results/
+static/speech/
+report_qa_llama/uploads/
+report_qa_llama/static/
+
+# Generated files, environments and models
+deploy/
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.pt
+*.partial

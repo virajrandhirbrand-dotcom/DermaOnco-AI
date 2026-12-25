@@ -1,0 +1,7 @@
+flask
+flask-babel
+werkzeug
+requests
+pdfplumber
+python-dotenv
+google-genai

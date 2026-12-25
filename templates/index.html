@@ -1,309 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DermaOnco-AI Assistant</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
-  <style>
-    .feature-section { display: none; }
-    .active-section { display: block; }
-    .chat-bubble { max-width: 80%; border-radius: 1.5rem; }
-    .user-message { background-color: #007bff; color: white; }
-    .bot-message { background-color: #f0f8ff; color: #2c3e50; border: 1px solid #007bff; }
-    .preview-box { 
-      border: 2px dashed #007bff; 
-      min-height: 200px; 
-      background-color: #f8f9fa;
-    }
-    #resultImage { max-height: 60vh; object-fit: contain; border: 2px solid #007bff; }
-    .language-selector { 
-      position: fixed; 
-      bottom: 20px; 
-      right: 20px;
-      background-color: white;
-      border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .mic-active { animation: pulse 1s infinite; }
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-    .navbar { background-color: #007bff !important; }
-    .card { 
-      background-color: white !important;
-      border: 1px solid #007bff !important;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .alert-info {
-      background-color: #e3f2fd;
-      border-color: #007bff;
-      color: #2c3e50;
-    }
-    body { background-color: #f8f9fa; color: #2c3e50; }
-    .form-control { 
-      background-color: white; 
-      border-color: #007bff;
-      color: #2c3e50;
-    }
-    .btn-outline-primary { 
-      border-color: #007bff; 
-      color: #007bff;
-    }
-    .btn-outline-primary:hover { 
-      background-color: #007bff; 
-      color: white;
-    }
-    .nav-btn.active {
-      background-color: #007bff !important;
-      color: white !important;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#">DermaOnco-AI</a>
-      <div class="d-flex">
-        <button class="btn btn-outline-light me-2 nav-btn" data-section="chat">Chat</button>
-        <button class="btn btn-outline-light me-2 nav-btn" data-section="image">Image Analysis</button>
-        <button class="btn btn-outline-light nav-btn" data-section="pdf">PDF Q&A</button>
+{% extends "_base.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}DermaOnco-AI{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="side">
+    {{ ui.brand("/home") }}
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="/home">{{ ui.icon("home") }}Home</a>
+      <a class="tab" href="#chat">{{ ui.icon("chat") }}Chat</a>
+      <a class="tab" href="#image">{{ ui.icon("photo") }}Skin photo</a>
+      <a class="tab" href="#report">{{ ui.icon("doc") }}Report</a>
+    </nav>
+    <div class="side-foot">
+      <div class="langs" role="group" aria-label="Chat language">
+        <button data-lang="en" aria-pressed="true" aria-label="English"><span class="long">English</span><span class="short">En</span></button>
+        <button data-lang="hi" aria-pressed="false" aria-label="Hindi"><span class="long">हिन्दी</span><span class="short">हि</span></button>
+        <button data-lang="mr" aria-pressed="false" aria-label="Marathi"><span class="long">मराठी</span><span class="short">म</span></button>
       </div>
-    </div>
-  </nav>
-
-  <!-- Chat Section -->
-  <section id="chatSection" class="container feature-section active-section mt-4">
-    <div class="row">
-      <div class="col-md-8 mx-auto">
-        <div id="chatHistory" class="mb-3" style="height: 60vh; overflow-y: auto; background-color: white; border-radius: 8px; padding: 1rem;"></div>
-        <div class="input-group">
-          <button id="micButton" class="btn btn-outline-primary">
-            <i class="fas fa-microphone"></i>
-          </button>
-          <input type="text" id="messageInput" class="form-control" placeholder="Type your message..." />
-          <button id="sendButton" class="btn btn-primary">
-            <i class="fas fa-paper-plane"></i>
-          </button>
+      <div class="account"><span title="{{ user }}">{{ user }}</span>
+        <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme">{{ ui.icon("theme") }}</button>
         </div>
-      </div>
+      <a class="btn logout" href="/logout">{{ ui.icon("exit") }}Log out</a>
     </div>
-  </section>
+  </aside>
+  <main class="main">
+    <section class="view" id="view-chat">
+      <div class="view-head"><div><h1>Chat</h1><p>Type or speak a skin or health question.</p></div><button class="btn" id="newChat" hidden>{{ ui.icon("new") }}New chat</button></div>
+      <div class="scroll" id="chatScroll"><div class="fill">
+        <div class="empty" id="chatEmpty"><h2 id="chatHello"></h2><p id="chatSub"></p><div class="asks" id="chatAsks"></div></div>
+        <div class="thread" id="chatHistory" aria-live="polite" hidden></div>
+      </div></div>
+      <form class="composer" id="chatForm">
+        <button type="button" class="icon-btn" id="micButton" aria-label="Speak your message">{{ ui.icon("mic") }}</button>
+        <textarea id="messageInput" rows="1" aria-label="Message"></textarea>
+        <button class="icon-btn send" id="sendButton" aria-label="Send">{{ ui.icon("send") }}</button>
+      </form>
+      <p class="fine">Information only, not a diagnosis. See a doctor about any skin change that worries you.</p>
+    </section>
 
-  <!-- Image Analysis -->
-  <section id="imageSection" class="container feature-section mt-4">
-    <div class="row">
-      <div class="col-md-6">
-        <div class="preview-box d-flex align-items-center justify-content-center mb-3">
-          <input type="file" id="imageUpload" accept="image/*" class="d-none" />
-          <label for="imageUpload" class="btn btn-outline-primary">
-            <i class="fas fa-upload me-2"></i>Upload Image
-          </label>
+    <section class="view" id="view-image" hidden>
+      <div class="view-head"><div><h1>Skin photo</h1><p>Check a photo for conditions the model has learned to spot.</p></div></div>
+      <div class="scroll"><div class="fill"><div class="scan">
+        <div>
+          <input type="file" id="imageUpload" accept=".jpg,.jpeg,.png,.webp,.bmp" class="sr" aria-label="Choose a skin photo" {{ "" if model_ready else "disabled" }}>
+          <label for="imageUpload" class="lens" id="lens"><img id="preview" alt="Your photo" hidden>
+            <span class="lens-prompt" id="lensPrompt">{{ ui.tile("photo") }}<strong>{{ "Choose a photo" if model_ready else "Not available yet" }}</strong><span class="muted">{{ "or drop it here" if model_ready else "Coming soon" }}</span></span></label>
         </div>
-        <div id="detectionResults" class="alert alert-info"></div>
-      </div>
-      <div class="col-md-6">
-        <img id="resultImage" class="img-fluid rounded" alt="Analysis Result" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PDF Q&A -->
-  <section id="pdfSection" class="container feature-section mt-4">
-    <div class="row">
-      <div class="col-md-6">
-        <div class="card mb-3">
-          <div class="card-body">
-            <h5 class="card-title">Upload PDF</h5>
-            <input type="file" id="pdfUpload" accept=".pdf" class="form-control mb-3" />
-            <div id="pdfPreview" class="preview-box d-flex align-items-center justify-content-center">
-              <i class="fas fa-file-pdf fa-3x text-primary"></i>
-            </div>
-          </div>
+        <div class="scan-side" id="results" aria-live="polite">
+          {% if model_ready %}
+          <h2>For a clear result</h2>
+          <ul><li>{{ ui.icon("check") }}Use bright, even light without flash.</li><li>{{ ui.icon("check") }}Hold the camera about 10 cm away, straight on.</li><li>{{ ui.icon("check") }}Keep the mark sharp and in the centre.</li></ul>
+          <p class="muted">JPG, PNG, WEBP or BMP.</p>
+          {% else %}
+          <h2>Skin photo checks are coming soon</h2>
+          <p class="muted">We're still preparing this tool. Chat and reports work as usual.</p>
+          <a class="btn" href="#chat">{{ ui.icon("chat") }}Ask in chat instead</a>
+          {% endif %}
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Ask Question</h5>
-            <div class="input-group mb-3">
-              <input type="text" id="questionInput" class="form-control" placeholder="Enter your question" />
-              <button id="askButton" class="btn btn-primary">Ask</button>
-            </div>
-            <div id="answerBox" class="alert alert-info"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </div></div></div>
+      <p class="fine">This check can miss things or be wrong. It can't rule out skin cancer.</p>
+    </section>
 
-  <!-- Language Buttons -->
-  <div class="language-selector btn-group p-2">
-    <button class="btn btn-sm btn-outline-primary lang-btn active" data-lang="en">EN</button>
-    <button class="btn btn-sm btn-outline-primary lang-btn" data-lang="hi">HI</button>
-    <button class="btn btn-sm btn-outline-primary lang-btn" data-lang="mr">MR</button>
-  </div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    let currentLang = 'en';
-    let mediaRecorder;
-    let audioChunks = [];
-
-    // Section Switching
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        document.querySelectorAll('.feature-section').forEach(s => s.classList.remove('active-section'));
-        document.getElementById(`${this.dataset.section}Section`).classList.add('active-section');
-      });
-    });
-
-    // Chat
-    const chatHistory = document.getElementById('chatHistory');
-    const messageInput = document.getElementById('messageInput');
-
-    async function addMessage(message, isUser = true) {
-      const bubble = document.createElement('div');
-      bubble.className = `chat-bubble p-3 mb-2 ${isUser ? 'user-message ms-auto' : 'bot-message'}`;
-      bubble.innerHTML = `
-        <div>${message}</div>
-        ${!isUser ? `<button class="btn btn-sm btn-link text-primary mt-2 p-0" onclick="speakResponse('${message.replace(/'/g, "\\'")}')">
-          <i class="fas fa-volume-up"></i></button>` : ''}
-      `;
-      chatHistory.appendChild(bubble);
-      chatHistory.scrollTo({ top: chatHistory.scrollHeight, behavior: 'smooth' });
-    }
-
-    async function sendMessage() {
-      const message = messageInput.value.trim();
-      if (!message) return;
-      addMessage(message, true);
-      messageInput.value = '';
-      try {
-        const response = await fetch('/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message, lang: currentLang })
-        });
-        const data = await response.json();
-        addMessage(data.reply, false);
-      } catch (err) {
-        addMessage('Server error. Try again.', false);
-      }
-    }
-
-    document.getElementById('sendButton').addEventListener('click', sendMessage);
-    messageInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
-
-    // Speech-to-Text
-    document.getElementById('micButton').addEventListener('click', async () => {
-      if (!mediaRecorder) {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-        mediaRecorder.onstop = async () => {
-          const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-          const formData = new FormData();
-          formData.append('audio', audioBlob, 'recording.wav');
-          formData.append('language', `${currentLang}-IN`);
-          try {
-            const response = await fetch('/speech-to-text', { method: 'POST', body: formData });
-            const data = await response.json();
-            messageInput.value = data.text || '';
-          } catch (err) {
-            console.error(err);
-          }
-          audioChunks = [];
-        };
-      }
-
-      if (mediaRecorder.state === 'recording') {
-        mediaRecorder.stop();
-        document.getElementById('micButton').classList.remove('mic-active');
-      } else {
-        mediaRecorder.start();
-        document.getElementById('micButton').classList.add('mic-active');
-      }
-    });
-
-    // Text-to-Speech
-    function speakResponse(text) {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = `${currentLang}-IN`;
-      speechSynthesis.speak(utterance);
-    }
-
-    // Image Upload
-    document.getElementById('imageUpload').addEventListener('change', async e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const preview = URL.createObjectURL(file);
-      document.querySelector('.preview-box').innerHTML = `<img src="${preview}" class="img-fluid" />`;
-
-      const formData = new FormData();
-      formData.append('image', file);
-      try {
-        const response = await fetch('/analyze', { method: 'POST', body: formData });
-        const data = await response.json();
-        document.getElementById('resultImage').src = data.result_url;
-        document.getElementById('detectionResults').innerHTML = `Detected Conditions:<br>${data.detected_conditions.join('<br>')}`;
-      } catch (err) {
-        console.error(err);
-      }
-    });
-
-    // PDF Upload
-    document.getElementById('pdfUpload').addEventListener('change', async e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const formData = new FormData();
-      formData.append('pdf', file);
-      try {
-        await fetch('/upload-pdf', { method: 'POST', body: formData });
-        document.getElementById('pdfPreview').innerHTML = `
-          <div class="text-center">
-            <i class="fas fa-file-pdf fa-2x mb-2 text-primary"></i>
-            <div class="text-dark">${file.name}</div>
-          </div>
-        `;
-      } catch (err) {
-        console.error(err);
-      }
-    });
-
-    // Ask Question from PDF
-    document.getElementById('askButton').addEventListener('click', async () => {
-      const question = document.getElementById('questionInput').value.trim();
-      if (!question) return;
-      try {
-        const response = await fetch('/ask', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question })
-        });
-        const data = await response.json();
-        document.getElementById('answerBox').textContent = data.answer;
-      } catch (err) {
-        console.error(err);
-      }
-    });
-
-    // Language Switch
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentLang = btn.dataset.lang;
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-  </script>
-</body>
-</html>
+    <section class="view" id="view-report" hidden>
+      <div class="view-head"><div><h1>Report</h1><p>Add a PDF, then ask about it in your own words.</p></div></div>
+      {% include "_report.html" %}
+    </section>
+  </main>
+</div>
+{% endblock %}

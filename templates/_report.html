@@ -1,0 +1,13 @@
+{% import "_ui.html" as ui %}
+<div class="scroll"><div class="fill"><div class="thread" id="reportThread">
+  <input type="file" id="pdfUpload" accept=".pdf,application/pdf" class="sr" aria-label="Choose a PDF report">
+  <label for="pdfUpload" class="drop" id="pdfDrop">{{ ui.tile("doc") }}<strong>Choose a PDF report</strong><span class="muted">or drop it here. Scanned pages without text can't be read.</span></label>
+  <div class="doc" id="pdfInfo" hidden>{{ ui.tile("doc") }}<div><strong id="pdfName"></strong><span class="muted" id="pdfStatus" role="status"></span></div><label for="pdfUpload" class="btn">Change</label></div>
+  <p class="note bad" id="pdfError" role="alert" hidden></p>
+  <div class="asks" id="reportAsks" hidden></div>
+</div></div></div>
+<form class="composer" id="askForm">
+  <textarea id="questionInput" rows="1" placeholder="Add a report first" aria-label="Question about the report" disabled></textarea>
+  <button class="icon-btn send" aria-label="Ask" disabled>{{ ui.icon("send") }}</button>
+</form>
+<p class="fine">AI can misread a report. Confirm anything important with your doctor.</p>

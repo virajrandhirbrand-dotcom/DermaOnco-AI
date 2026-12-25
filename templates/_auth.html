@@ -1,0 +1,17 @@
+{% extends "_base.html" %}
+{% import "_ui.html" as ui %}
+{% block theme %}'light'{% endblock %}
+{% block body %}
+<div class="auth">
+  <main class="auth-main"><div class="auth-top">{{ ui.brand("/home") }}<a class="btn quiet" href="/home">{{ ui.icon("back") }}Back to home</a></div><div class="auth-card">{% block card %}{% endblock %}</div></main>
+  <aside class="auth-side">
+    <h2>Understand your skin and your reports before you see the doctor</h2>
+    <ul>
+      <li>{{ ui.icon("chat") }}<div><strong>Ask anything</strong><p>Type or speak in English, Hindi or Marathi.</p></div></li>
+      <li>{{ ui.icon("doc") }}<div><strong>Explain a report</strong><p>Upload a PDF and ask what it means.</p></div></li>
+      <li>{{ ui.icon("photo") }}<div><strong>Check a skin photo{% if not model_ready %} (coming soon){% endif %}</strong><p>See which conditions it resembles.</p></div></li>
+    </ul>
+    <p>For information only. It doesn't replace a doctor.</p>
+  </aside>
+</div>
+{% endblock %}

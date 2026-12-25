@@ -1,16 +1,7 @@
-flask
-flask-babel
-werkzeug
-firebase-admin
+# Everything, including the skin photo model (runs on your own computer)
+-r requirements.txt
 ultralytics
 opencv-python
-pdfplumber
 pillow
-python-dotenv
-google-generativeai
-google-cloud-texttospeech
-google-cloud-speech
 torch
 torchvision
-
-

@@ -4,12 +4,11 @@
 
 Before running the project, ensure you have:
 
-1. **Python 3.8 or higher** installed
+1. **Python 3.10 or higher** installed
 2. **pip** (Python package manager)
 3. **Git** (optional, for version control)
-4. **Google Cloud Account** (for Text-to-Speech and Speech-to-Text)
-5. **Firebase Account** (for authentication)
-6. **Gemini API Key** (from Google AI Studio)
+4. **Firebase Account** (for authentication)
+5. **Gemini API Key** (from Google AI Studio)
 
 ## 🚀 Quick Start Guide
 
@@ -21,24 +20,14 @@ Open PowerShell/Command Prompt in the project directory and run:
 pip install -r requirement.txt
 ```
 
-**Note**: This will install all required packages including Flask, Firebase Admin, YOLO, OpenCV, and Google Cloud APIs.
+**Note**: This will install all required packages including Flask, YOLO and OpenCV.
 
-### Step 2: Set Up Google Cloud Services
-
-#### A. Firebase Authentication Setup
+### Step 2: Set Up Firebase Login
 1. Go to [Firebase Console](https://console.firebase.google.com/)
 2. Create a new project or select existing one
-3. Go to **Project Settings** → **Service Accounts**
-4. Click **Generate New Private Key**
-5. Save the downloaded JSON file as `serviceaccountkey.json` in the project root
-
-#### B. Google Cloud Text-to-Speech & Speech-to-Text
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Enable **Cloud Text-to-Speech API** and **Cloud Speech-to-Text API**
-3. Create a service account and download the JSON key
-4. The JSON files should already be in your project:
-   - `gen-lang-client-0204689202-80d5fc6624a6.json`
-   - `gen-lang-client-0204689202-8b25698e8d18.json`
+3. Go to **Authentication** → **Sign-in method** and enable **Email/Password**
+4. Go to **Project Settings** → **General** and copy the **Web API Key**
+5. Put it in `.env` as `FIREBASE_WEB_API_KEY`
 
 ### Step 3: Get Gemini API Key
 
@@ -61,32 +50,17 @@ Or manually create a file named `.env` and add:
 # Gemini API Key (Required)
 GEMINI_API_KEY=your_gemini_api_key_here
 
+# Firebase Web API key (Required for login)
+# Firebase Console > Project settings > General > Web API Key
+FIREBASE_WEB_API_KEY=your_firebase_web_api_key
+
 # YOLO Model Path (Optional - defaults to "best.pt")
 YOLO_MODEL_PATH=best.pt
-
-# Google Cloud credentials path (if needed)
-GOOGLE_APPLICATION_CREDENTIALS=gen-lang-client-0204689202-80d5fc6624a6.json
 ```
 
 **Replace** `your_gemini_api_key_here` with your actual Gemini API key.
 
-### Step 5: Set Up Google Cloud Credentials
-
-Set the Google Cloud credentials environment variable:
-
-**Windows PowerShell:**
-```powershell
-$env:GOOGLE_APPLICATION_CREDENTIALS="C:\DermaOnco-Ai\gen-lang-client-0204689202-80d5fc6624a6.json"
-```
-
-**Windows Command Prompt:**
-```cmd
-set GOOGLE_APPLICATION_CREDENTIALS=C:\DermaOnco-Ai\gen-lang-client-0204689202-80d5fc6624a6.json
-```
-
-**Note**: Replace the path with your actual project path.
-
-### Step 6: Get YOLO Model File
+### Step 5: Get YOLO Model File
 
 You need a trained YOLO model for skin disease detection:
 
@@ -97,7 +71,7 @@ You need a trained YOLO model for skin disease detection:
 - You'll need to train a YOLO model or download a pre-trained one
 - Update the `YOLO_MODEL_PATH` in the `.env` file to point to your model
 
-### Step 7: Run the Application
+### Step 6: Run the Application
 
 ```bash
 python app.py
@@ -108,20 +82,15 @@ You should see output like:
  * Serving Flask app 'app'
  * Debug mode: on
 WARNING: This is a development server. Do not use it in a production deployment.
- * Running on http://127.0.0.1:5000
+ * Running on http://127.0.0.1:5001
 Press CTRL+C to quit
 ```
 
-### Step 8: Access the Application
+### Step 7: Access the Application
 
 Open your web browser and go to:
 ```
-http://localhost:5000
-```
-
-or
-```
-http://127.0.0.1:5000
+http://127.0.0.1:5001
 ```
 
 ## 🎯 Application Features
@@ -132,7 +101,7 @@ Once running, you can:
 2. **Chat Assistant** - Ask health-related questions in English, Hindi, or Marathi
 3. **Image Analysis** - Upload skin lesion images for AI-powered detection
 4. **PDF Report Analysis** - Upload medical reports and ask questions about them
-5. **Voice Input** - Use speech-to-text for hands-free interaction
+5. **Voice Input** - Use the browser's speech recognition for hands-free interaction
 
 ## 📁 Project Structure
 
@@ -140,8 +109,6 @@ Once running, you can:
 DermaOnco-Ai/
 ├── app.py                          # Main Flask application
 ├── requirement.txt                 # Python dependencies
-├── serviceaccountkey.json          # Firebase credentials (you need to add this)
-├── gen-lang-client-*.json         # Google Cloud credentials (already present)
 ├── best.pt                         # YOLO model (you need to add this)
 ├── .env                            # Environment variables (create this)
 ├── templates/                      # HTML templates
@@ -149,11 +116,9 @@ DermaOnco-Ai/
 │   ├── login.html                 # Login page
 │   ├── signup.html                # Signup page
 │   └── report.html                # PDF report analysis
-├── static/                         # Static files
-│   ├── uploads/                   # User uploaded images
-│   ├── results/                   # Detection results
-│   ├── speech/                    # Audio files
-│   └── pdfs/                      # Uploaded PDFs
+├── static/                         # Styles and scripts
+│   ├── css/site.css
+│   └── js/app.js
 └── report_qa_llama/               # Alternative PDF Q&A implementation
     └── app.py
 ```
@@ -167,25 +132,12 @@ DermaOnco-Ai/
 
 ### Issue: "Firebase initialization error"
 **Solution**:
-- Verify `serviceaccountkey.json` exists in project root
-- Check the JSON file is valid and not corrupted
-- Ensure Firebase Admin SDK is properly installed
+- Check `FIREBASE_WEB_API_KEY` in `.env`
+- Check that Email/Password sign-in is enabled in Firebase
 
-### Issue: "Google Cloud API error"
+### Issue: "Port already in use"
 **Solution**:
-```powershell
-$env:GOOGLE_APPLICATION_CREDENTIALS="C:\DermaOnco-Ai\gen-lang-client-0204689202-80d5fc6624a6.json"
-```
-- Run this command before starting the app
-- Or add it to your system environment variables permanently
-
-### Issue: "Port 5000 already in use"
-**Solution**:
-```bash
-# Change the port in app.py at the bottom:
-if __name__ == "__main__":
-    app.run(debug=True, port=5001)
-```
+Change `PORT` in `.env`.
 
 ### Issue: "Module not found" errors
 **Solution**:
@@ -197,7 +149,7 @@ pip install -r requirement.txt
 ## 🔒 Security Notes
 
 1. **Never commit** `.env` file to version control
-2. **Never commit** `serviceaccountkey.json` to version control
+2. **Never commit** Google key files or uploaded reports to version control
 3. Keep your API keys secure
 4. Use environment variables for sensitive data
 5. For production, use a proper WSGI server (not Flask's development server)
@@ -211,7 +163,7 @@ cd report_qa_llama
 python app.py
 ```
 
-This runs on the same port (5000) by default, so stop the main app first.
+This runs on port 5002 (`PORT` in `report_qa_llama/.env`).
 
 ## 🎓 Development Tips
 

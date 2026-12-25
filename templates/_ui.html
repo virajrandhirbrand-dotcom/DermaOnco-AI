@@ -1,0 +1,3 @@
+{% macro icon(name) %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+{% macro tile(name) %}<span class="tile">{{ icon(name) }}</span>{% endmacro %}
+{% macro brand(href="/") %}<a class="brand" href="{{ href }}" aria-label="DermaOnco-AI home"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8"/><g><path d="M8 12V9.500A1.500 1.500 0 0 1 9.500 8H12M18 8h2.500A1.500 1.500 0 0 1 22 9.500V12M22 18v2.500a1.500 1.500 0 0 1-1.500 1.500H18M12 22H9.500A1.500 1.500 0 0 1 8 20.500V18"/></g><circle class="dot" cx="15" cy="15" r="3"/></svg><b>DermaOnco-AI</b></a>{% endmacro %}

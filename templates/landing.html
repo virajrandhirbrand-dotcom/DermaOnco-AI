@@ -1,0 +1,82 @@
+{% extends "_base.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}DermaOnco-AI | Clear answers about skin and medical reports{% endblock %}
+{% block theme %}'light'{% endblock %}
+{% block body %}
+{% set start = "/" if session.user else "/signup" %}{% set start_label = "Open dashboard" if session.user else "Create account" %}
+<a class="btn skip" href="#content">Skip to content</a>
+<header class="nav"><div class="wrap">
+  {{ ui.brand("/home") }}
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#signs">Warning signs</a><a href="#questions">Questions</a></nav>
+  {% if session.user %}<a class="btn quiet" href="/logout">Log out</a><a class="btn primary" href="/">Open dashboard</a>
+  {% else %}<a class="btn quiet" href="/login">Log in</a><a class="btn primary" href="/signup">Create account</a>{% endif %}
+</div></header>
+
+<main id="content">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Clear answers about your skin and your medical reports</h1>
+      <p class="lead">Ask a question or upload a report, and get an explanation in plain English, Hindi or Marathi. Then see your doctor knowing what to ask.</p>
+      <div class="actions"><a class="btn primary big" href="{{ start }}">{{ start_label }}</a><a class="btn big" href="#how">See how it works</a></div>
+      <p class="fine-print">For information only. It doesn't replace a doctor.</p>
+    </div>
+    <div class="demo" role="img" aria-label="Example: someone asks when a mole should be checked and gets a short list of signs, next to an uploaded report that is ready for questions.">
+      <div class="demo-card demo-chat">
+        <div class="demo-top">Chat<div class="demo-langs"><span class="on">English</span><span>हिन्दी</span><span>मराठी</span></div></div>
+        <div class="msg user">When should I get a mole checked?</div>
+        <div class="msg bot">See a doctor soon if a mole:<ul><li>changes in size, shape or colour</li><li>has uneven edges or several colours</li><li>bleeds, itches or won't heal</li></ul></div>
+      </div>
+      <div class="demo-card demo-doc">{{ ui.tile("doc") }}<div><strong>Blood report.pdf</strong><span>Ready for your questions</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="section white" id="features"><div class="wrap">
+    <div class="section-head"><h2>Three tools, one place</h2><p>Everything works in your browser, on a phone or a computer.</p></div>
+    <div class="features">
+      <article class="feature wide">
+        <div>{{ ui.tile("chat") }}<h3>Ask in the language you think in</h3><p>Type or speak a question and get a short answer you can read or listen to. Switch language at any time.</p></div>
+        <ul class="shots">
+          <li><small>English</small>What are the warning signs of melanoma?</li>
+          <li lang="hi"><small>हिन्दी</small>दाद का घर पर इलाज कैसे करें?</li>
+          <li lang="mr"><small>मराठी</small>तीळ कधी तपासून घ्यावा?</li>
+        </ul>
+      </article>
+      <article class="feature">{{ ui.tile("doc") }}<h3>Make sense of a report</h3><p>Upload a PDF and ask what a result means, which values stand out, or what to raise with your doctor.</p></article>
+      <article class="feature">{{ ui.tile("photo") }}<h3>Check a skin photo{% if not model_ready %} <span class="tag">Coming soon</span>{% endif %}</h3><p>Upload a clear photo to see which skin conditions it resembles, with the area marked and how sure the model is.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="how"><div class="wrap">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Create an account</h3><p>All you need is an email address and a password.</p></li>
+      <li><h3>Ask or upload</h3><p>Type a question, use your voice, or add a PDF report.</p></li>
+      <li><h3>Take it to your doctor</h3><p>Use what you learned to describe your concern and ask better questions.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="section white" id="signs"><div class="wrap signs">
+    <div class="section-head"><h2>Know the ABCDE signs of melanoma</h2><p>Doctors use these five checks to decide which moles need a closer look. If you notice any of them, book an appointment. You don't need this app first.</p><a class="btn" href="{{ start }}">Ask about a sign</a></div>
+    <dl>
+      <div><dt>Asymmetry</dt><dd>One half doesn't match the other.</dd></div>
+      <div><dt>Border</dt><dd>The edges are ragged, notched or blurred.</dd></div>
+      <div><dt>Colour</dt><dd>The colour is uneven, with mixed shades of brown, black, red, white or blue.</dd></div>
+      <div><dt>Diameter</dt><dd>It's wider than about 6 mm, though melanomas can be smaller.</dd></div>
+      <div><dt>Evolving</dt><dd>Its size, shape or colour is changing, or it has started to itch or bleed.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="section" id="questions"><div class="wrap">
+    <div class="section-head"><h2>Questions people ask</h2></div>
+    <div class="faq">
+      <details open><summary>Can this diagnose skin cancer?{{ ui.icon("new") }}</summary><p>No. It gives general information and can be wrong. Only a doctor can diagnose skin cancer, usually by examining the skin and testing a sample.</p></details>
+      <details><summary>What happens to what I type and upload?{{ ui.icon("new") }}</summary><p>Your questions and the text of your report are sent to Google Gemini, which writes the answers. The report file itself isn't saved. Remove names and ID numbers from a report before you upload it.</p></details>
+      <details><summary>Which languages can I use?{{ ui.icon("new") }}</summary><p>Chat answers in English, Hindi and Marathi. Voice input works in Chrome and Edge.</p></details>
+      <details><summary>Which reports can it read?{{ ui.icon("new") }}</summary><p>PDF files with selectable text. It can't read scanned pages or photos of a report yet.</p></details>
+    </div>
+  </div></section>
+
+  <section class="closing"><div class="wrap"><div><h2>Have a question about your skin?</h2><p>Ask it in your own words.</p></div><a class="btn big" href="{{ start }}">{{ start_label }}</a></div></section>
+</main>
+<footer class="foot"><div class="wrap">{{ ui.brand("/home") }}<p>DermaOnco-AI gives general information, not medical advice. In an emergency, call your local emergency number.</p></div></footer>
+{% endblock %}
